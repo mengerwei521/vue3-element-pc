@@ -22,7 +22,7 @@ export default defineConfig(({ mode }) => {
       AutoImport({
         resolvers: [ElementPlusResolver()],
         // 自动导入 Vue 相关 API（ref, reactive, computed 等），再也不用手动 import 了
-        imports: ['vue', 'vue-router', 'pinia'],
+        imports: ['vue', 'vue-router', 'pinia', 'vue-i18n'],
         eslintrc: {
           enabled: true, // 生成 .eslintrc-auto-import.json //自动生成，声明通过自动导入的全局变量
           filepath: './.eslintrc-auto-import.json',
@@ -78,6 +78,7 @@ export default defineConfig(({ mode }) => {
     },
     server: {
       host: '0.0.0.0',
+      hmr: true, // 默认为 true，表示开启 HMR[reference:2]
       proxy: {
         '^/api': {
           target: env.VITE_HTTP_BASE_URL_API,

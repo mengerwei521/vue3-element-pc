@@ -6,8 +6,12 @@ import { trans } from '@/utils/public';
 import { getToken, removeToken } from '@/lib/cookie'
 import { removeFinishedRequest, addPendingRequest, clearAllRequest } from './request-filter';
 import router from '@/router';
-
+import { ElNotification } from 'element-plus'
+import i18n from '@/plugins/lang'
 export class HttpRequest {
+  // 静态属性（全局共享）
+  static isHandling = false
+  static resetTimer = null
   constructor() {
     this.instance = axios.create();
     this.interceptors();
@@ -27,14 +31,15 @@ export class HttpRequest {
         // 在发送请求之前做些什么
         config.url += result.queryString
         // 设置请求的超时
-        config.timeout = 30000;
+        config.timeout = config.timeout ?? 30000
         // 设置请求的headers
         let headers = {
           SIGN: sign,
           TOKEN: token,
           pretty_json: 'on',
           'Cache-Control': 'no-cache',
-          APPID: envConfig.appid
+          APPID: envConfig.appid,
+          Language: i18n.global.locale,
         }
         config.headers = Object.assign(headers, config.headers);
         return config;
@@ -57,22 +62,39 @@ export class HttpRequest {
       (error) => {
         const { config, response } = error || {};
         console.error('请求错误:', error);
-
         // 同样带身份校验移除当前失败请求，避免误清替换后的新请求
         if (config) {
           removeFinishedRequest(config)
         }
-
         if (response) {
-          // 403：鉴权失效，清 token、清所有待处理请求、跳转登录
-          if (response.status === 403) {
-            removeToken();
-            clearAllRequest();
-            router.replace({ name: 'login' })
-          }
+          // 403or401：鉴权失效，清 token、清所有待处理请求、跳转登录
+          if ([401, 403].includes(response.status)) {
+            if (HttpRequest.isHandling) return
+            HttpRequest.isHandling = true
 
+            if (HttpRequest.resetTimer) {
+              clearTimeout(HttpRequest.resetTimer)
+              HttpRequest.resetTimer = null
+            }
+            removeToken()
+            clearAllRequest()
+            router.replace({ name: 'login' })
+            ElNotification({
+              message: i18n.global.t('request.pleaseLogInAgain'),
+              type: 'error',
+            })
+            HttpRequest.resetTimer = setTimeout(() => {
+              HttpRequest.isHandling = false
+              HttpRequest.resetTimer = null
+            }, 3000)
+          }
           if (response.data) {
-            response.data = trans(response.data)
+            let error = trans(response.data)
+            ElNotification({
+              message: error.errorinfo,
+              type: 'error',
+              duration: error.level == 1 ? 4500 : 10000,
+            })
           }
         }
 

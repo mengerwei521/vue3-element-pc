@@ -31,10 +31,11 @@ export function addPendingRequest(config) {
   if (pendingRequest.has(requestKey)) {
     const oldController = pendingRequest.get(requestKey);
 
-    // 【关键动作】取消旧的请求
-    // 这会导致旧请求进入 error 拦截器，错误名为 CanceledError
-    oldController.abort('DuplicateRequestCanceled');
-
+    // 【关键动作】取消旧的请求 get除外
+    if (config.method.toUpperCase() == 'GET') {
+      // 这会导致旧请求进入 error 拦截器，错误名为 CanceledError
+      oldController.abort('DuplicateRequestCanceled');
+    }
     // 立即从 Map 移除旧的记录，为新请求腾位置
     pendingRequest.delete(requestKey);
   }
@@ -86,7 +87,6 @@ export function removeFinishedRequest(config) {
   if (pendingRequest.has(requestKey)) {
     const storedController = pendingRequest.get(requestKey);
     const currentController = config._currentController;
-
     // 【核心校验】
     // 只有当 Map 里的控制器 和 当前请求携带的控制器 是同一个实例时，才删除！
     // 场景：请求 A 被 B 取代 -> A 触发 error -> A 进来清理 -> 发现 Map 里已经是 B 了 -> A 停止操作，保护 B

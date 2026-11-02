@@ -44,3 +44,45 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+//待验证
+.custom_table {
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  .ivu-table {
+    max-height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+    .ivu-table-header {
+      flex-shrink: 0;
+    }
+
+    .ivu-table-body {
+      max-height: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      overflow-y: auto;
+    }
+  }
+}
+
+//待验证
+.custom_tabs {
+  .is-active {
+    color: #52c41a;
+  }
+
+  .el-tabs__active-bar {
+    background-color: #52c41a;
+  }
+
+  .el-tabs__item:hover {
+    color: #52c41a;
+  }
+}

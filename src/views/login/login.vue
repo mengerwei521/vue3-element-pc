@@ -1,11 +1,11 @@
 <template>
   <div class="login">
     <div class="module">
-      <h1 class="title">{{ $t('login') }}</h1>
+      <h1 class="title">{{ $t('title') }}</h1>
       <Login class="content" @on-submit="handleSubmit">
         <UserName name="userid" />
         <Password name="password" :password="true" />
-        <Submit />
+        <Submit :loading="loading">{{ $t('login') }}</Submit>
       </Login>
     </div>
   </div>
@@ -18,21 +18,25 @@ export default {
   setup() {
     const router = useRouter()
     const loginStore = useLoginStore()
+    const loading = ref(false)
     const handleSubmit = (valid, { userid, password }) => {
       if (valid) {
         console.log('Received values of form: ', userid, password)
+        loading.value = true
         loginStore
           .handleLogin({ userid, password })
           .then((res) => {
             console.log(res, 'res')
             router.push('/')
+            loading.value = false
           })
           .catch((err) => {
             console.log(err, 'err')
+            loading.value = false
           })
       }
     }
-    return { handleSubmit }
+    return { handleSubmit, loading }
   },
 }
 </script>

@@ -4,6 +4,10 @@
   "env": {
     "browser": true
   },
+  "rules": {
+    "no-unused-vars": "off",
+    "no-unused-expressions": ["error", { "allowShortCircuit": true }]
+  },
   "categories": {
     "correctness": "error"
   }

@@ -14,12 +14,13 @@ export function makeSign(object, httpMethod) {
   obj.TS = new Date().valueOf();
   obj.TOKEN = getToken();
   obj.SECRET = Secret;
-  console.log("请求参数：", obj);
   let mapData = paramsSlot(obj);
   let sign = md5(toQueryString(mapData)).toUpperCase();
   let filterData = filterParams(mapData);
   let queryString = toQueryString(filterData);
+  let getParams = httpMethod.toUpperCase() === 'GET' ? deepCopy(object) : null;
   return {
+    getParams: getParams,//Get请求参数
     sign: sign,//请求签名
     queryString: queryString//请求公共参数
   };

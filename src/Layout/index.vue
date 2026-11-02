@@ -18,10 +18,9 @@ import { usePublicStore } from '@/stores/modules/public'
 import ParentView from '_c/ParentView/index.vue'
 import SideBar from './components/SideBar/index.vue'
 import HeaderBar from './components/HeaderBar/index.vue'
-import SvgIcon from '@/SvgIcon/index.vue'
 export default defineComponent({
   name: 'Layout',
-  components: { SideBar, HeaderBar, ParentView, SvgIcon },
+  components: { SideBar, HeaderBar, ParentView },
   setup() {
     const route = useRoute()
     const router = useRouter()
@@ -43,11 +42,12 @@ export default defineComponent({
     })
     //获取窗口高度-动态判断侧边栏收起与展开
     function getDocumentWidth() {
-      console.log('document.body.clientWidth', document.body.clientWidth)
-      if (document.body.clientWidth <= 960) {
-        publicStore.getSidebarStatus(true)
-      } else {
-        publicStore.getSidebarStatus(false)
+      if (!isCollapse.value) {
+        if (document.body.clientWidth <= 1200) {
+          publicStore.getSidebarStatus(true)
+        } else {
+          publicStore.getSidebarStatus(false)
+        }
       }
     }
     return { isCollapse }

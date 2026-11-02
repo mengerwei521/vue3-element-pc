@@ -44,5 +44,7 @@ playwright-report/
 e2e
 .vscode
 .claude
-_tests_
+__tests__
 CLAUDE.md
+plans
+desc

@@ -1,8 +1,8 @@
 <template>
-  <div ref="scrollView" class="parent-view">
-    <router-view v-slot="{ Component }" :key="refreshKey">
+  <div :key="refreshKey" ref="scrollView" class="parent-view">
+    <router-view v-slot="{ Component }">
       <KeepAlive :include="cachedComponents">
-        <component :is="Component" :key="route.path" />
+        <component :is="Component" :key="route.fullPath" />
       </KeepAlive>
     </router-view>
   </div>
@@ -10,44 +10,40 @@
 
 <script>
 import { usePublicStore } from '@/stores/modules/public'
-export default {
+export default defineComponent({
+  name: 'ParentView',
   setup() {
-    let publicStore = usePublicStore()
-    let cachedComponents = computed(() => {
-      return publicStore.keepAliveList
-    }) //缓存路由
-    let refreshKey = computed(() => {
-      return publicStore.refreshKey
-    }) //刷新路由
+    const router = useRouter()
     const route = useRoute()
+    const publicStore = usePublicStore()
 
+    // 缓存白名单：只由路由 meta.cache 决定，导航过程中不再增删
+    const cachedComponents = router
+      .getRoutes()
+      .filter((r) => r.meta?.cache && r.name)
+      .map((r) => r.name)
+
+    const refreshKey = computed(() => publicStore.refreshKey)
     const scrollView = ref(null)
     const scrollPositions = {}
-    // 监听路由变化
+
     watch(
       () => route.name,
       async (newName, oldName) => {
         if (!scrollView.value) return
-        // 1️⃣ 离开旧页面：如果是缓存页，保存滚动位置
-        if (oldName && publicStore.keepAliveList.includes(oldName)) {
+        if (oldName && cachedComponents.includes(oldName)) {
           scrollPositions[oldName] = scrollView.value.scrollTop
         }
-
-        // 2️⃣ 进入新页面
-        if (newName && publicStore.keepAliveList.includes(newName)) {
-          // 缓存页面：恢复位置（默认 0）
+        if (newName && cachedComponents.includes(newName)) {
           await nextTick()
-          const pos = scrollPositions[newName] ?? 0
-          scrollView.value.scrollTop = pos
+          scrollView.value.scrollTop = scrollPositions[newName] ?? 0
         }
       },
-      { immediate: true },
     )
-    return { route, scrollView, cachedComponents, refreshKey }
+    return { route, refreshKey, scrollView, cachedComponents }
   },
-}
+})
 </script>
-
 <style lang="less" scoped>
 .parent-view {
   height: 100%;

@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { defineConfig, globalIgnores } from 'eslint/config'
 import globals from 'globals'
 import js from '@eslint/js'
@@ -6,6 +7,13 @@ import pluginPlaywright from 'eslint-plugin-playwright'
 import pluginVitest from '@vitest/eslint-plugin'
 import pluginOxlint from 'eslint-plugin-oxlint'
 import skipFormatting from 'eslint-config-prettier/flat'
+
+// 读取 unplugin-vue-components 生成的自动导入全局变量（首次运行 npm run dev 后生成）
+// 旧写法用 extends 引用该 json，在 flat config 下会被解析成插件名导致 "Plugin "" not found"，故改为内联
+let autoImportGlobals = {}
+try {
+  autoImportGlobals = JSON.parse(readFileSync('./.eslintrc-auto-import.json', 'utf-8')).globals
+} catch { } // 文件未生成时静默跳过，不影响 lint
 export default defineConfig([
   {
     name: 'app/files-to-lint',
@@ -18,6 +26,7 @@ export default defineConfig([
     languageOptions: {
       globals: {
         ...globals.browser,// 浏览器环境全局变量
+        ...autoImportGlobals,// 自动导入 API（Vue/Pinia/Element Plus）全局变量
       },
     },
   },
@@ -46,7 +55,7 @@ export default defineConfig([
       "no-unused-vars": "off", // 禁用该规则 [禁止出现未使用过的变量]
       "no-empty": "off", // 禁用该规则 [禁止出现空语句块]
       'no-undef': 'off', // 禁用该规则 [禁止使用未声明的变量]
+      'no-unused-expressions': ['error', { 'allowShortCircuit': true }],//允许短路表达式
     },//规则配置
-    extends: ['eslint:recommended', './.eslintrc-auto-import.json'] // 显式继承自动导入配置
   }
 ])//封装配置，提供更好的类型提示

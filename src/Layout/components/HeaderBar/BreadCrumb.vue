@@ -7,23 +7,23 @@
 </template>
 
 <script>
+import { ArrowRight } from '@element-plus/icons-vue'
 import { usePublicStore } from '@/stores/modules/public'
 export default defineComponent({
   name: 'BreadCrumb',
   setup() {
     const publicStore = usePublicStore()
     const breadCrumbList = computed(() => {
-      console.log(publicStore.breadCrumbList, 'publicStore.breadCrumbList')
       return publicStore.breadCrumbList
     })
-    return { breadCrumbList }
+    return { breadCrumbList, ArrowRight }
   },
 })
 </script>
 
 <style lang="less" scoped>
 .bread-crumb {
-  :v-deep(.el-breadcrumb__item:last-child) {
+  :deep(.el-breadcrumb__item:last-child) {
     .el-breadcrumb__inner {
       font-weight: bold;
       color: var(--el-text-color-primary);

@@ -1,10 +1,9 @@
 // 加解密
 import CryptoJS from 'crypto-js'
-import envConfig from '@/env-config'
 //des加密
 export function encrypt(next) {
-  let key = envConfig.enc_dec.key;     //秘钥必须为：8/16/32位
-  let iv = envConfig.enc_dec.iv;
+  let key = import.meta.env.VITE_DES_KEY || '';     //秘钥必须为：8/16/32位
+  let iv = import.meta.env.VITE_DES_IV || '';
   let keyHex = CryptoJS.enc.Utf8.parse(key);
   let ivHex = CryptoJS.enc.Utf8.parse(iv);
   let encrypted = CryptoJS.DES.encrypt(next, keyHex, {
@@ -18,8 +17,8 @@ export function encrypt(next) {
 
 //des解密
 export function decrypt(next) {
-  let key = envConfig.enc_dec.key;     //秘钥必须为：8/16/32位
-  let iv = envConfig.enc_dec.iv;
+  let key = import.meta.env.VITE_DES_KEY || '';     //秘钥必须为：8/16/32位
+  let iv = import.meta.env.VITE_DES_IV || '';
   let keyHex = CryptoJS.enc.Utf8.parse(key);
   let ivHex = CryptoJS.enc.Utf8.parse(iv);
   let decrypted = CryptoJS.DES.decrypt(next, keyHex, {

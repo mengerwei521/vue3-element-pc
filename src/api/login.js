@@ -14,3 +14,11 @@ export function GetCurrentUserInfo(params) {
     params,
   })
 }
+//获取腹透配置项
+export function GetConfig(params) {
+  return httpGet({
+    url: '/micro/dialysis/microapi/ConfigApi/GetConfig',
+    params,
+  })
+}
+

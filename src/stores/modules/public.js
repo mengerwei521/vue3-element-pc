@@ -48,7 +48,9 @@ export const usePublicStore = defineStore('public', {
     },
     //添加缓存路由
     addKeepAlive(name) {
-      !this.keepAliveList.includes(name) && this.keepAliveList.push(name);
+      if (!this.keepAliveList.includes(name)) {
+        this.keepAliveList.push(name);
+      }
     },
     //移除缓存路由
     removeKeepAlive(name) {

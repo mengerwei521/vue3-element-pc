@@ -24,18 +24,12 @@ export async function GetImgUrlFn(d, img_key, level = 1) {
         res = arr
       }
       let shuju = mixinsDistributePic(res, d, img_key)
-      return new Promise((resolve, reject) => {
-        resolve(shuju)
-      })
+      return Promise.resolve(shuju)
     } catch (error) {
-      return new Promise((resolve, reject) => {
-        reject()
-      })
+      return Promise.reject(error)
     }
   } else {
-    return new Promise((resolve, reject) => {
-      resolve(d)
-    })
+    return Promise.resolve(d)
   }
 }
 //获取图片不分发
@@ -43,18 +37,12 @@ export async function getImgAddress(array) {
   if (array.length > 0) {
     try {
       let { data } = await GeneratePresignedUri(array)
-      return new Promise((resolve, reject) => {
-        resolve(data)
-      })
+      return Promise.resolve(data)
     } catch (error) {
-      return new Promise((resolve, reject) => {
-        reject()
-      })
+      return Promise.reject(error)
     }
   } else {
-    return new Promise((resolve, reject) => {
-      reject()
-    })
+    return Promise.reject()
   }
 }
 //img_key遍历 value  数据    img_key 图片key  osskeyList图片数组

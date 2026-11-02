@@ -10,7 +10,7 @@
     <div class="right">
       <el-tooltip
         effect="dark"
-        :content="isFullscreen ? $t('fullscreen') : $t('outFullscreen')"
+        :content="isFullscreen ? $t('outFullscreen') : $t('fullscreen')"
         placement="bottom"
       >
         <SvgIcon
@@ -28,8 +28,12 @@
         </span>
         <template #dropdown>
           <el-dropdown-menu>
-            <el-dropdown-item command="zh"> 简体中文 </el-dropdown-item>
-            <el-dropdown-item command="en"> English </el-dropdown-item>
+            <el-dropdown-item command="zh" data_desc="中文">
+              {{ $t('language.zh') }}
+            </el-dropdown-item>
+            <el-dropdown-item command="en" data_desc="英语">
+              {{ $t('language.en') }}
+            </el-dropdown-item>
           </el-dropdown-menu>
         </template>
       </el-dropdown>
@@ -53,6 +57,7 @@ export default defineComponent({
     User,
   },
   setup() {
+    const { t } = useI18n()
     const publicStore = usePublicStore()
     const isCollapse = computed(() => {
       return publicStore.isCollapse
@@ -62,16 +67,16 @@ export default defineComponent({
     watch(
       isCollapse,
       (newValue, oldValue) => {
-        stowUnfoldIcon.value = newValue === true ? 'svg_icon_put-away' : 'svg_icon_expand'
+        stowUnfoldIcon.value = newValue === true ? 'svg_icon_expand' : 'svg_icon_put-away'
       },
       { immediate: true, deep: true },
     )
     //侧边栏的收起与展开
     function clickCollapse() {
       if (stowUnfoldIcon.value === 'svg_icon_put-away') {
-        publicStore.getSidebarStatus(false)
-      } else {
         publicStore.getSidebarStatus(true)
+      } else {
+        publicStore.getSidebarStatus(false)
       }
     }
     //返回一个浅层 ref，其值将与模板中的具有匹配 ref attribute 的元素或组件同步。
@@ -96,11 +101,11 @@ export default defineComponent({
     const multilingualName = computed(() => {
       switch (locale.value) {
         case 'zh':
-          return '简体中文'
+          return t('language.zh')
         case 'en':
-          return 'English'
-        default:
-          return '简体中文'
+          return t('language.en')
+        case 'ru':
+          return t('language.ru')
       }
     })
 
