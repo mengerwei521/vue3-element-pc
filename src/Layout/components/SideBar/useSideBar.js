@@ -15,10 +15,7 @@ export function useSideBar() {
     return title ? t(title) : '';
   }
   function judgeRouteIsChildren(route) {
-    let data = {
-      type: 'duo',
-      route: {}
-    }
+    let data
     if (route.children?.length > 1) {
       data = {
         type: 'duo',

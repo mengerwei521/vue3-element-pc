@@ -6,12 +6,8 @@
 </template>
 
 <script>
-import CommonICon from '_c/CommonIcon/index.vue'
 export default {
-  name: 'Title',
-  components: {
-    CommonICon,
-  },
+  name: 'SideBarTitle',
   props: {
     isDot: {
       type: Boolean,

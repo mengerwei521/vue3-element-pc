@@ -104,8 +104,6 @@ export default defineComponent({
           return t('language.zh')
         case 'en':
           return t('language.en')
-        case 'ru':
-          return t('language.ru')
       }
     })
 

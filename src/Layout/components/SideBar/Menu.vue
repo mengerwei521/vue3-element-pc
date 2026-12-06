@@ -13,7 +13,7 @@
         />
       </el-badge>
       <template #title>
-        <Title :title="showTitle(danRouteInfor)" :badge-num="danRouteInfor.meta.badge_num" />
+        <SideBarTitle :title="showTitle(danRouteInfor)" :badge-num="danRouteInfor.meta.badge_num" />
       </template>
     </el-menu-item>
   </template>
@@ -28,9 +28,13 @@
             :icon-name="routeItem.meta.icon"
           />
         </el-badge>
-        <Title :title="showTitle(routeItem)" :isDot="true" :badge-num="routeItem.meta.badge_num" />
+        <SideBarTitle
+          :title="showTitle(routeItem)"
+          :isDot="true"
+          :badge-num="routeItem.meta.badge_num"
+        />
       </template>
-      <Menu v-for="(route, index) in routeItem.children" :key="index" :route-item="route" />
+      <SideBarMenu v-for="(route, index) in routeItem.children" :key="index" :route-item="route" />
     </el-sub-menu>
   </template>
 </template>
@@ -38,13 +42,11 @@
 <script>
 import { usePublicStore } from '@/stores/modules/public'
 import { useSideBar } from './useSideBar.js'
-import CommonICon from '_c/CommonIcon/index.vue'
 import Title from './Title.vue'
 export default defineComponent({
-  name: 'Menu',
+  name: 'SideBarMenu',
   components: {
-    CommonICon,
-    Title,
+    SideBarTitle: Title,
   },
   props: {
     routeItem: {

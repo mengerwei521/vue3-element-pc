@@ -18,7 +18,7 @@ let finalOffset = isChina ? 8 : rawOffset; //上传or获取是 加减的小时
 
 /**
  * @desc //获取减 finalOffset 小时，且将时间戳转为 yyyy-mm-dd
- * @param unix 毫秒级
+ * @param unix 秒级
  * @param format
  * @returns
  */

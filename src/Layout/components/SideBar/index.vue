@@ -11,7 +11,7 @@
         :collapse="isCollapse"
         @select="onSelectRouter"
       >
-        <Menu v-for="(route, index) in menuList" :key="index" :route-item="route" />
+        <SideBarMenu v-for="(route, index) in menuList" :key="index" :route-item="route" />
       </el-menu>
     </el-scrollbar>
   </el-aside>
@@ -25,7 +25,7 @@ import logoMin from '@/assets/images/logo-min.jpg'
 import Menu from './Menu.vue'
 export default defineComponent({
   components: {
-    Menu,
+    SideBarMenu: Menu,
   },
   setup() {
     const route = useRoute()
