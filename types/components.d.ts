@@ -13,6 +13,7 @@ export {}
 declare module 'vue' {
   export interface GlobalComponents {
     CommonIcon: typeof import('./../src/components/CommonIcon/index.vue')['default']
+    CustomEcharts: typeof import('./../src/components/CustomEcharts/index.vue')['default']
     CustomUpload: typeof import('./../src/components/CustomUpload/index.vue')['default']
     ElAside: typeof import('element-plus/es')['ElAside']
     ElAvatar: typeof import('element-plus/es')['ElAvatar']
@@ -43,6 +44,7 @@ declare module 'vue' {
 // For TSX support
 declare global {
   const CommonIcon: typeof import('./../src/components/CommonIcon/index.vue')['default']
+  const CustomEcharts: typeof import('./../src/components/CustomEcharts/index.vue')['default']
   const CustomUpload: typeof import('./../src/components/CustomUpload/index.vue')['default']
   const ElAside: typeof import('element-plus/es')['ElAside']
   const ElAvatar: typeof import('element-plus/es')['ElAvatar']
